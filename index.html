@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frame</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f7f7fb;
+      color: #222;
+    }
+
+    .app {
+      max-width: 500px;
+      margin: auto;
+      min-height: 100vh;
+      background: white;
+      padding-bottom: 80px;
+    }
+
+    header {
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .safety {
+      font-size: 14px;
+      background: #f1f1ff;
+      padding: 8px 12px;
+      border-radius: 20px;
+    }
+
+    .page {
+      display: none;
+      padding: 16px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .post {
+      border: 1px solid #eee;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .post-header {
+      padding: 12px 15px;
+      font-weight: bold;
+    }
+
+    .post img,
+    .post video {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 12px;
+      padding: 12px 15px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 15px;
+      padding: 10px 15px;
+      background: #f1f1f5;
+      font-size: 14px;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+    }
+
+    .create-buttons {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .create-buttons button {
+      padding: 18px;
+      font-size: 17px;
+      background: #f5f3ff;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .profile {
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #ddd;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(500px, 100%);
+      background: white;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px;
+      z-index: 20;
+    }
+
+    nav button {
+      background: transparent;
+      font-size: 13px;
+    }
+
+    .recording {
+      width: 100%;
+      height: 300px;
+      background: #111;
+      border-radius: 20px;
+      object-fit: cover;
+      margin-top: 15px;
+    }
+
+    .warning {
+      background: #fff0f0;
+      padding: 15px;
+      border-radius: 15px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .success {
+      background: #effff4;
+      padding: 15px;
+      border-radius: 15px;
+      margin-top: 12px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="logo">Frame</div>
+    <div class="safety">🛡️ Safe Space</div>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+
+    <h2>For You ✨</h2>
+    <br>
+
+    <div id="feed">
+
+      <div class="post">
+        <div class="post-header">🌸 kaelee</div>
+
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946"
+             alt="Example post">
+
+        <div class="post-actions">
+          <button onclick="likePost(this)">♡ Like</button>
+          <button onclick="focusComment(this)">💬 Comment</button>
+        </div>
+
+        <div style="padding: 0 15px 15px;">
+          <b>kaelee</b> spring vibes 🌸
+        </div>
+
+        <input
+          class="commentBox"
+          placeholder="Add a kind comment..."
+          onkeydown="commentEnter(event, this)">
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- DISCOVER -->
+  <section id="discover" class="page">
+
+    <h2>Discover ✨</h2>
+
+    <br>
+
+    <div class="post">
+      <div style="padding:20px;">
+        🌷 Today's Challenge
+        <br><br>
+        <b>Post something that matches your favorite color!</b>
+      </div>
+    </div>
+
+    <div class="post">
+      <div style="padding:20px;">
+        🎀 Friend Challenge
+        <br><br>
+        <b>Ask your friends: "Who knows me best?"</b>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- CREATE -->
+  <section id="create" class="page">
+
+    <h2>Create ✨</h2>
+
+    <div class="create-buttons">
+
+      <button onclick="choosePhoto()">
+        📸 Upload Photo
+      </button>
+
+      <button onclick="chooseVideo()">
+        🎥 Upload Video
+      </button>
+
+      <button onclick="startCamera()">
+        🔴 Record Video
+      </button>
+
+    </div>
+
+    <input
+      type="file"
+      id="photoInput"
+      accept="image/*"
+      hidden
+      onchange="previewPhoto(event)">
+
+    <input
+      type="file"
+      id="videoInput"
+      accept="video/*"
+      hidden
+      onchange="previewVideo(event)">
+
+    <div id="preview"></div>
+
+    <video
+      id="camera"
+      class="recording"
+      autoplay
+      muted
+      playsinline
+      style="display:none;">
+    </video>
+
+    <div id="recordControls" style="display:none; margin-top:10px;">
+      <button onclick="startRecording()">⏺ Start</button>
+      <button onclick="stopRecording()">⏹ Stop</button>
+    </div>
+
+    <button
+      id="postButton"
+      onclick="createPost()"
+      style="display:none; margin-top:15px; width:100%;">
+      ✨ Post
+    </button>
+
+  </section>
+
+
+  <!-- PROFILE -->
+  <section id="profile" class="page">
+
+    <div class="profile">
+
+      <div class="avatar">🌸</div>
+
+      <h2 style="margin-top:12px;">kaelee</h2>
+
+      <p style="margin-top:5px;">
+        making cute things ✨
+      </p>
+
+      <br>
+
+      <button onclick="alert('Profile customization coming soon!')">
+        🎨 Customize Profile
+      </button>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+  <button onclick="showPage('home')">
+    🏠<br>Home
+  </button>
+
+  <button onclick="showPage('discover')">
+    ✨<br>Discover
+  </button>
+
+  <button onclick="showPage('create')">
+    ➕<br>Create
+  </button>
+
+  <button onclick="showPage('profile')">
+    👤<br>Profile
+  </button>
+
+</nav>
+
+
+<script>
+
+let selectedMedia = null;
+let mediaType = null;
+
+let stream = null;
+let recorder = null;
+let recordedChunks = [];
+
+
+/* PAGE NAVIGATION */
+
+function showPage(page) {
+
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+}
+
+
+/* FILE UPLOAD */
+
+function choosePhoto() {
+  document.getElementById("photoInput").click();
+}
+
+function chooseVideo() {
+  document.getElementById("videoInput").click();
+}
+
+
+/* PHOTO PREVIEW */
+
+function previewPhoto(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  selectedMedia = URL.createObjectURL(file);
+  mediaType = "image";
+
+  document.getElementById("preview").innerHTML =
+    `<img src="${selectedMedia}"
+    style="width:100%; margin-top:15px; border-radius:20px;">`;
+
+  document.getElementById("postButton").style.display = "block";
+}
+
+
+/* VIDEO PREVIEW */
+
+function previewVideo(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  selectedMedia = URL.createObjectURL(file);
+  mediaType = "video";
+
+  document.getElementById("preview").innerHTML =
+    `<video src="${selectedMedia}"
+    controls
+    style="width:100%; margin-top:15px; border-radius:20px;">
+    </video>`;
+
+  document.getElementById("postButton").style.display = "block";
+}
+
+
+/* CAMERA */
+
+async function startCamera() {
+
+  try {
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: true,
+      audio: true
+    });
+
+    const camera = document.getElementById("camera");
+
+    camera.srcObject = stream;
+    camera.style.display = "block";
+
+    document.getElementById("recordControls").style.display = "block";
+
+  } catch (error) {
+
+    alert("Camera permission is needed to record videos.");
+
+  }
+
+}
+
+
+/* RECORD VIDEO */
+
+function startRecording() {
+
+  recordedChunks = [];
+
+  recorder = new MediaRecorder(stream);
+
+  recorder.ondataavailable = event => {
+
+    if (event.data.size > 0) {
+      recordedChunks.push(event.data);
+    }
+
+  };
+
+  recorder.onstop = saveRecording;
+
+  recorder.start();
+
+}
+
+
+function stopRecording() {
+
+  if (recorder && recorder.state !== "inactive") {
+    recorder.stop();
+  }
+
+}
+
+
+function saveRecording() {
+
+  const blob = new Blob(recordedChunks, {
+    type: "video/webm"
+  });
+
+  selectedMedia = URL.createObjectURL(blob);
+  mediaType = "video";
+
+  document.getElementById("camera").style.display = "none";
+
+  document.getElementById("preview").innerHTML =
+    `<video src="${selectedMedia}"
+    controls
+    style="width:100%; margin-top:15px; border-radius:20px;">
+    </video>`;
+
+  document.getElementById("postButton").style.display = "block";
+
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+  }
+
+}
+
+
+/* CREATE POST */
+
+function createPost() {
+
+  if (!selectedMedia) return;
+
+  const feed = document.getElementById("feed");
+
+  let mediaHTML = "";
+
+  if (mediaType === "image") {
+
+    mediaHTML =
+      `<img src="${selectedMedia}" alt="New post">`;
+
+  } else {
+
+    mediaHTML =
+      `<video src="${selectedMedia}" controls></video>`;
+
+  }
+
+  const post = document.createElement("div");
+
+  post.className = "post";
+
+  post.innerHTML = `
+
+    <div class="post-header">
+      🌸 kaelee
+    </div>
+
+    ${mediaHTML}
+
+    <div class="post-actions">
+
+      <button onclick="likePost(this)">
+        ♡ Like
+      </button>
+
+      <button onclick="focusComment(this)">
+        💬 Comment
+      </button>
+
+    </div>
+
+    <div style="padding: 0 15px 15px;">
+      <b>kaelee</b> ✨
+    </div>
+
+    <input
+      class="commentBox"
+      placeholder="Add a kind comment..."
+      onkeydown="commentEnter(event, this)">
+
+  `;
+
+  feed.prepend(post);
+
+  selectedMedia = null;
+
+  document.getElementById("preview").innerHTML = "";
+
+  document.getElementById("postButton").style.display = "none";
+
+  showPage("home");
+
+}
+
+
+/* LIKES */
+
+function likePost(button) {
+
+  if (button.innerText.includes("♡")) {
+
+    button.innerText = "♥ Liked";
+
+  } else {
+
+    button.innerText = "♡ Like";
+
+  }
+
+}
+
+
+/* COMMENTS */
+
+function focusComment(button) {
+
+  const post = button.closest(".post");
+
+  post.querySelector(".commentBox").focus();
+
+}
+
+
+function commentEnter(event, input) {
+
+  if (event.key !== "Enter") return;
+
+  const comment = input.value.trim();
+
+  if (!comment) return;
+
+  if (!isCommentSafe(comment)) {
+
+    alert(
+      "🛡️ Safety Check\n\n" +
+      "This comment could hurt someone's feelings, so it wasn't posted.\n\n" +
+      "Try changing the wording to something kind!"
+    );
+
+    input.value = "";
+
+    return;
+
+  }
+
+  const commentElement = document.createElement("p");
+
+  commentElement.style.padding = "0 15px 12px";
+
+  commentElement.innerHTML =
+    "<b>kaelee</b> " + escapeHTML(comment);
+
+  input.before(commentElement);
+
+  input.value = "";
+
+}
+
+
+/* BASIC SAFETY FILTER */
+
+function isCommentSafe(text) {
+
+  const blockedWords = [
+
+    "idiot",
+    "stupid",
+    "ugly",
+    "loser",
+    "dumb",
+    "hate",
+    "shut up"
+
+  ];
+
+  const lower = text.toLowerCase();
+
+  return !blockedWords.some(word =>
+    lower.includes(word)
+  );
+
+}
+
+
+/* PREVENT HTML IN COMMENTS */
+
+function escapeHTML(text) {
+
+  const div = document.createElement("div");
+
+  div.textContent = text;
+
+  return div.innerHTML;
+
+}
+
+</script>
+
+</body>
+</html>
